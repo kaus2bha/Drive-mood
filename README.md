@@ -75,8 +75,8 @@ drive_mood/
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/driver-safety-fleet-monitoring.git
-cd driver-safety-fleet-monitoring
+git clone [https://github.com/](https://github.com/)<your-username>/drive-mood.git
+cd drive-mood
 ```
 
 ### 2. Install Dependencies
