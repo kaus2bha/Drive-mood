@@ -63,9 +63,22 @@ $$\text{EAR} = \frac{\Vert{}p_2 - p_6\Vert{} + \Vert{}p_3 - p_5\Vert{}}{2 \Vert{
 
 ```text
 drive_mood/
-├── edge_monitor.py      # In-vehicle OpenCV + MediaPipe drowsiness detector
-├── fleet_server.py      # FastAPI backend for logging fleet safety alerts
-├── requirements.txt     # Python dependencies
+├── edge/                        # Runs inside the vehicle
+│   ├── detector.py              # EAR (eyes), MAR (yawn), and Head Pose math
+│   ├── alarm.py                 # Non-blocking audio alert handler
+│   ├── sync_client.py           # Sends alerts + local SQLite offline queue
+│   └── main.py                  # OpenCV camera loop tying it together
+├── backend/                     # Runs on the cloud server
+│   ├── server.py                # FastAPI endpoints
+│   ├── database.py              # SQLite / PostgreSQL models & queries
+│   └── schemas.py               # Pydantic validation models
+├── dashboard/                   # Fleet manager UI
+│   └── app.py                   # Streamlit live monitoring dashboard
+├── assets/
+│   └── alarm.wav                # In-cabin alert sound
+├── .env.example                 # Template for VEHICLE_ID, API_URL, thresholds
+├── .gitignore
+├── requirements.txt
 └── README.md
 ```
 
